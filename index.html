@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tag Issuance</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+<div class="lang-switch">
+<button onclick="setLanguage('ar')">العربية</button>
+<button onclick="setLanguage('en')">English</button>
+<button onclick="setLanguage('fr')">Français</button>
+<button onclick="setLanguage('ur')">اردو</button>
+</div>
+
+<h2 id="title"></h2>
+
+<div id="step1">
+<input type="text" id="nationalId">
+<select id="language"></select>
+<button onclick="goToOptions()" id="nextBtn"></button>
+</div>
+
+<div id="step2" class="hidden">
+<h3 id="chooseMethod"></h3>
+<button onclick="issueTag('delivery')" id="deliveryBtn"></button>
+<button onclick="issueTag('pickup')" id="pickupBtn"></button>
+</div>
+
+<div id="step3" class="hidden">
+<h3 id="issuedTitle"></h3>
+<p id="issueInfo"></p>
+<div id="qrcode"></div>
+<button onclick="downloadQR()" id="downloadBtn"></button>
+<button onclick="reset()" id="newBtn"></button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
